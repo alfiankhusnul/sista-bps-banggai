@@ -1,0 +1,15 @@
+services:
+  sista-bot:
+    image: ghcr.io/<USERNAME>/<REPO_NAME>:latest
+    container_name: sista-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      PORT_WEB: "80"
+    ports:
+      - "8081:80"
+    volumes:
+      - ./tokens:/app/tokens
+    # Opsional: bantu stabilitas Chromium di container
+    shm_size: "1gb"

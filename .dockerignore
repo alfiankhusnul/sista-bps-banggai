@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+
+# Git & CI
+.git/
+.gitignore
+.gitattributes
+.github/
+
+# Environment (kirim lewat docker run -e / --env-file)
+.env
+.env.*
+
+# WhatsApp session (mount sebagai volume)
+tokens/
+
+# Dokumentasi, test, dan tooling dev
+*.md
+test/
+scripts/
+.vscode/
+.idea/
+
+# Docker files
+Dockerfile
+docker-compose*.yml
+.dockerignore

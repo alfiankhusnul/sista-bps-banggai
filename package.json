@@ -1,0 +1,27 @@
+{
+  "name": "whatsapp-bot",
+  "version": "1.0.0",
+  "description": "Chatbot layanan PST BPS Kabupaten Banggai berbasis WhatsApp",
+  "main": "server-wpp.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server-wpp.js",
+    "dev": "nodemon --ignore tokens server-wpp.js",
+    "check": "node --check const.js && node --check server-wpp.js && node --check pairing-server.js && node --check scripts/reset-session.js",
+    "test": "node --test",
+    "reset-session": "node scripts/reset-session.js"
+  },
+  "author": "WhatsApp Team",
+  "license": "MIT",
+  "dependencies": {
+    "@wppconnect-team/wppconnect": "^2.4.8",
+    "dotenv": "*"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "keywords": []
+}

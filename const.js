@@ -1,7 +1,7 @@
 import "dotenv/config";
 
 const DEFAULT_LINKS = {
-  sista: "https://sista.id",
+  sista: "https://sista.bpsbanggai.id",
   silastik: "https://silastik.bps.go.id",
   romantik: "https://romantik.web.bps.go.id",
   pengaduan: "https://www.lapor.go.id",
@@ -84,7 +84,7 @@ export const MAX_ADMIN_FILE_SIZE_BYTES =
 
 const configuredTimeout = Number(
   process.env.INACTIVITY_TIMEOUT_MS ||
-    Number(process.env.INACTIVITY_TIMEOUT_MINUTES || 5) * 60_000,
+  Number(process.env.INACTIVITY_TIMEOUT_MINUTES || 5) * 60_000,
 );
 export const INACTIVITY_TIMEOUT_MS =
   Number.isFinite(configuredTimeout) && configuredTimeout > 0
@@ -93,31 +93,31 @@ export const INACTIVITY_TIMEOUT_MS =
 
 const configuredAdminResponseTimeout = Number(
   process.env.ADMIN_RESPONSE_TIMEOUT_MS ||
-    Number(process.env.ADMIN_RESPONSE_TIMEOUT_MINUTES || 10) * 60_000,
+  Number(process.env.ADMIN_RESPONSE_TIMEOUT_MINUTES || 10) * 60_000,
 );
 export const ADMIN_RESPONSE_TIMEOUT_MS =
   Number.isFinite(configuredAdminResponseTimeout) &&
-  configuredAdminResponseTimeout > 0
+    configuredAdminResponseTimeout > 0
     ? configuredAdminResponseTimeout
     : 600_000;
 
 const configuredSecondReminderTimeout = Number(
   process.env.ADMIN_SECOND_REMINDER_TIMEOUT_MS ||
-    Number(process.env.ADMIN_SECOND_REMINDER_TIMEOUT_MINUTES || 10) * 60_000,
+  Number(process.env.ADMIN_SECOND_REMINDER_TIMEOUT_MINUTES || 10) * 60_000,
 );
 export const ADMIN_SECOND_REMINDER_TIMEOUT_MS =
   Number.isFinite(configuredSecondReminderTimeout) &&
-  configuredSecondReminderTimeout > 0
+    configuredSecondReminderTimeout > 0
     ? configuredSecondReminderTimeout
     : 600_000;
 
 const configuredAdminFinalTimeout = Number(
   process.env.ADMIN_FINAL_TIMEOUT_MS ||
-    Number(process.env.ADMIN_FINAL_TIMEOUT_MINUTES || 10) * 60_000,
+  Number(process.env.ADMIN_FINAL_TIMEOUT_MINUTES || 10) * 60_000,
 );
 export const ADMIN_FINAL_TIMEOUT_MS =
   Number.isFinite(configuredAdminFinalTimeout) &&
-  configuredAdminFinalTimeout > 0
+    configuredAdminFinalTimeout > 0
     ? configuredAdminFinalTimeout
     : 600_000;
 

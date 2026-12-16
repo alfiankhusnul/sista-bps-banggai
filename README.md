@@ -28,7 +28,7 @@ PORT_WEB=80
 PEGAWAI_NUMBER=[{"name":"Admin PST","number":"628987654321"}]
 KOORDINATOR_NUMBER=[{"name":"Koordinator PST","number":"628987654322"}]
 
-SISTA_URL=https://sista.id
+SISTA_URL=https://sista.bpsbanggai.id
 SILASTIK_URL=https://silastik.bps.go.id
 ROMANTIK_URL=https://romantik.web.bps.go.id
 PENGADUAN_URL=https://www.lapor.go.id

@@ -21,16 +21,56 @@ function closeServer(server) {
   });
 }
 
-function readSseChunk(port) {
+function readSseChunk(port, expectedPatterns = [], timeoutMs = 2000) {
+  const patterns = Array.isArray(expectedPatterns)
+    ? expectedPatterns
+    : [expectedPatterns];
+
   return new Promise((resolve, reject) => {
+    let settled = false;
+    let buffer = "";
+
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      req.destroy();
+      reject(
+        new Error(
+          `Timeout menunggu SSE event (${timeoutMs}ms). Data diterima:\n${buffer}`,
+        ),
+      );
+    }, timeoutMs);
+
     const req = http.get(`http://127.0.0.1:${port}/events`, (res) => {
       res.setEncoding("utf8");
-      res.once("data", (chunk) => {
-        req.destroy();
-        resolve({ statusCode: res.statusCode, headers: res.headers, chunk });
+      res.on("data", (chunk) => {
+        if (settled) return;
+        buffer += chunk;
+
+        const ready =
+          patterns.length > 0
+            ? patterns.every((pattern) => pattern.test(buffer))
+            : buffer.includes("\n\n");
+
+        if (ready) {
+          settled = true;
+          clearTimeout(timer);
+          req.destroy();
+          resolve({
+            statusCode: res.statusCode,
+            headers: res.headers,
+            chunk: buffer,
+          });
+        }
       });
     });
-    req.on("error", reject);
+
+    req.on("error", (err) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      reject(err);
+    });
   });
 }
 
@@ -80,19 +120,25 @@ test("SSE mengirim snapshot state terakhir saat client refresh (QR dan Connected
   const port = await waitForListening(pairing.server);
 
   try {
-    const waiting = await readSseChunk(port);
+    const waiting = await readSseChunk(port, /event: status\ndata: waiting\n\n/);
     assert.equal(waiting.statusCode, 200);
     assert.match(waiting.chunk, /event: status\ndata: waiting/);
 
     pairing.setQR("data:image/png;base64,TESTQR");
-    const qrSnapshot = await readSseChunk(port);
+    const qrSnapshot = await readSseChunk(
+      port,
+      /event: qr\ndata: data:image\/png;base64,TESTQR\n\n/,
+    );
     assert.match(
       qrSnapshot.chunk,
       /event: qr\ndata: data:image\/png;base64,TESTQR/,
     );
 
     pairing.setConnected();
-    const connectedSnapshot = await readSseChunk(port);
+    const connectedSnapshot = await readSseChunk(port, [
+      /event: status\ndata: connected\n\n/,
+      /event: connected\ndata: true\n\n/,
+    ]);
     assert.match(connectedSnapshot.chunk, /event: status\ndata: connected/);
     assert.match(connectedSnapshot.chunk, /event: connected\ndata: true/);
   } finally {
@@ -106,7 +152,10 @@ test("SSE mode Link Code mengirim snapshot linkcode saat refresh", async () => {
 
   try {
     pairing.setLinkCode("ABCD-1234");
-    const snapshot = await readSseChunk(port);
+    const snapshot = await readSseChunk(
+      port,
+      /event: linkcode\ndata: ABCD-1234\n\n/,
+    );
     assert.match(snapshot.chunk, /event: linkcode\ndata: ABCD-1234/);
   } finally {
     await closeServer(pairing.server);
